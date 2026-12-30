@@ -1,0 +1,138 @@
+{
+  "dataset": {
+    "seed": 2027,
+    "rows": 18000,
+    "synthetic": true,
+    "features": [
+      "amount_zar",
+      "account_age_days",
+      "prior_payments_24h",
+      "prior_declines_7d",
+      "hour",
+      "new_device",
+      "region_mismatch",
+      "channel",
+      "merchant_category"
+    ]
+  },
+  "split": {
+    "train": {
+      "rows": 12053,
+      "positive_count": 684,
+      "prevalence": 0.05674935700655438,
+      "start": "2026-01-01T00:10:00.811989864+00:00",
+      "end": "2026-04-30T23:44:51.792624924+00:00"
+    },
+    "validation": {
+      "rows": 3039,
+      "positive_count": 216,
+      "prevalence": 0.07107601184600197,
+      "start": "2026-05-01T00:01:26.986865100+00:00",
+      "end": "2026-05-31T23:58:18.601432752+00:00"
+    },
+    "test": {
+      "rows": 2908,
+      "positive_count": 200,
+      "prevalence": 0.0687757909215956,
+      "start": "2026-06-01T00:08:55.391080392+00:00",
+      "end": "2026-06-29T23:15:29.233293006+00:00"
+    }
+  },
+  "selection": {
+    "metric": "validation_average_precision",
+    "model": "logistic_regression",
+    "validation_threshold_cost_weights": {
+      "false_negative": 5,
+      "false_positive": 1
+    },
+    "threshold": 0.125
+  },
+  "validation": {
+    "prior_baseline": {
+      "average_precision": 0.07107601184600197,
+      "roc_auc": 0.5,
+      "brier_score": 0.06622946542495761,
+      "prevalence": 0.07107601184600197
+    },
+    "logistic_regression": {
+      "average_precision": 0.2267327608831571,
+      "roc_auc": 0.696678080843862,
+      "brier_score": 0.06210745021362576,
+      "prevalence": 0.07107601184600197
+    },
+    "random_forest": {
+      "average_precision": 0.21304695750850766,
+      "roc_auc": 0.7029525983652798,
+      "brier_score": 0.0628544438595668,
+      "prevalence": 0.07107601184600197
+    }
+  },
+  "holdout": {
+    "prior_baseline": {
+      "average_precision": 0.0687757909215956,
+      "roc_auc": 0.5,
+      "brier_score": 0.06419031661741742,
+      "prevalence": 0.0687757909215956
+    },
+    "logistic_regression": {
+      "average_precision": 0.16834518756058647,
+      "roc_auc": 0.6757311669128508,
+      "brier_score": 0.06160281810907801,
+      "prevalence": 0.0687757909215956
+    },
+    "random_forest": {
+      "average_precision": 0.18325831182435348,
+      "roc_auc": 0.6726680206794682,
+      "brier_score": 0.061538701011043875,
+      "prevalence": 0.0687757909215956
+    }
+  },
+  "selected_holdout_threshold": {
+    "threshold": 0.125,
+    "true_negative": 2558,
+    "false_positive": 150,
+    "false_negative": 149,
+    "true_positive": 51,
+    "precision": 0.2537313432835821,
+    "recall": 0.255,
+    "f1": 0.2543640897755611,
+    "alert_rate": 0.06911966987620358,
+    "illustrative_cost_per_1000": 307.7716643741403
+  },
+  "selected_holdout_default_0_5": {
+    "threshold": 0.5,
+    "true_negative": 2707,
+    "false_positive": 1,
+    "false_negative": 199,
+    "true_positive": 1,
+    "precision": 0.5,
+    "recall": 0.005,
+    "f1": 0.009900990099009901,
+    "alert_rate": 0.000687757909215956,
+    "illustrative_cost_per_1000": 342.50343878954607
+  },
+  "holdout_never_flag": {
+    "threshold": 0.5,
+    "true_negative": 2708,
+    "false_positive": 0,
+    "false_negative": 200,
+    "true_positive": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "alert_rate": 0.0,
+    "illustrative_cost_per_1000": 343.878954607978
+  },
+  "holdout_flag_all": {
+    "threshold": 0.5,
+    "true_negative": 0,
+    "false_positive": 2708,
+    "false_negative": 0,
+    "true_positive": 200,
+    "precision": 0.0687757909215956,
+    "recall": 1.0,
+    "f1": 0.1287001287001287,
+    "alert_rate": 1.0,
+    "illustrative_cost_per_1000": 931.2242090784044
+  }
+}
